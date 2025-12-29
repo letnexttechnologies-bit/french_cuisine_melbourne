@@ -1,0 +1,388 @@
+/* =================================== */
+/* ENHANCED CSS CODE                   */
+/* =================================== */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+/* Enable smooth scroll for navbar anchors */
+html {
+  scroll-behavior: smooth;
+}
+
+.southyarra-section {
+  width: 100%;
+  padding: 60px 10%;
+  background-color: #fff;
+  color: #000;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* ==============================
+    HERO SECTION
+============================== */
+.sy-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 80px;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s ease-in-out;
+}
+
+.sy-hero.animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sy-text {
+  flex: 1;
+}
+
+.sy-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #0b3d2e, #1a6b52, #0b3d2e);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientShift 8s ease infinite;
+}
+
+.sy-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #444;
+  transition: transform 0.3s ease;
+}
+
+.sy-text p:hover {
+  transform: translateX(5px);
+}
+
+.sy-image {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  position: relative;
+}
+
+.sy-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s ease;
+  transform: scale(1.02);
+}
+
+.sy-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(11, 61, 46, 0.2), rgba(26, 107, 82, 0.2));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.sy-image:hover::before {
+  opacity: 1;
+}
+
+.sy-image:hover img {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.05) contrast(1.05);
+}
+
+/* ==============================
+    SPECIAL SECTION
+============================== */
+.sy-special {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  text-align: center;
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.8s ease-in-out;
+}
+
+.sy-special.animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sy-special-image {
+  flex: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  position: relative;
+}
+
+.sy-special-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s ease;
+  transform: scale(1.02);
+}
+
+.sy-special-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(11, 61, 46, 0.2), rgba(26, 107, 82, 0.2));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.sy-special-image:hover::before {
+  opacity: 1;
+}
+
+.sy-special-image:hover img {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  filter: sepia(0.2) brightness(1.05);
+}
+
+.sy-special-text {
+  flex: 1;
+}
+
+.sy-special-text h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #0b3d2e, #1a6b52, #0b3d2e);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientShift 8s ease infinite;
+  transition: all 0.3s ease;
+}
+
+.sy-special-text h2:hover {
+  transform: translateY(-3px);
+}
+
+.special-card {
+  background: linear-gradient(135deg, #0b3d2e, #1a6b52);
+  color: #fff;
+  padding: 20px 25px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+}
+
+.special-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(30deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.special-card:hover::before {
+  opacity: 1;
+  top: -30%;
+  left: -30%;
+}
+
+.special-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, #1a6b52, #0b3d2e);
+}
+
+.special-card strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  display: block;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.special-card:hover strong {
+  letter-spacing: 1px;
+  color: #f8f8f8;
+}
+
+.special-card p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+  transition: all 0.3s ease;
+}
+
+.special-card:hover p {
+  transform: translateX(5px);
+}
+
+/* Add decorative element to cards */
+.special-card::after {
+  content: '»';
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.special-card:hover::after {
+  opacity: 1;
+  right: 15px;
+}
+
+/* ==============================
+    KEYFRAME ANIMATIONS
+============================== */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Apply animations to elements */
+.sy-hero {
+  animation: slideInFromLeft 1s ease-out forwards;
+}
+
+.sy-special {
+  animation: slideInFromRight 1s ease-out forwards;
+}
+
+.special-card {
+  animation: fadeInUp 0.8s ease-out forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+}
+
+/* ==============================
+    RESPONSIVE DESIGN
+============================== */
+@media (min-width: 768px) {
+  .sy-hero {
+    flex-direction: row;
+    text-align: left;
+    animation: slideInFromLeft 1s ease-out forwards;
+  }
+
+  .sy-special {
+    flex-direction: row-reverse;
+    text-align: left;
+    animation: slideInFromRight 1s ease-out forwards;
+  }
+  
+  .sy-text h2,
+  .sy-special-text h2 {
+    font-size: 3rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .sy-hero,
+  .sy-special {
+    flex-direction: row;
+  }
+  
+  .sy-text,
+  .sy-special-text {
+    text-align: left;
+  }
+  
+  .special-card {
+    padding: 25px 30px;
+  }
+  
+  .special-card strong {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .southyarra-section {
+    padding: 40px 5%;
+  }
+  
+  .sy-text h2,
+  .sy-special-text h2 {
+    font-size: 2.2rem;
+  }
+  
+  .special-card {
+    padding: 15px 20px;
+  }
+}

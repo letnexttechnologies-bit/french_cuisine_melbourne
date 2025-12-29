@@ -1,0 +1,342 @@
+/* ==============================
+              COOKING SCHOOL PAGE
+          ============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+.cookingschool-section {
+  width: 100%;
+  padding: 60px 10%;
+  /* background: linear-gradient(to bottom, #ffffff, #f8f8f8); */
+  color: #000;
+  font-family: 'Poppins', sans-serif;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease forwards;
+  background-color: #eae7c0;
+}
+
+/* HERO SECTION */
+.cs-hero {
+  text-align: center;
+  margin-bottom: 80px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+.cs-hero h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  margin-bottom: 15px;
+  background: linear-gradient(135deg, #0b3d2e, #1a6b52, #0b3d2e);
+  background-size: 200% 200%;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradientShift 8s ease infinite;
+}
+
+.cs-hero h3 {
+  font-size: 1.6rem;
+  margin-bottom: 30px;
+  color: #444;
+  font-weight: 400;
+}
+
+.cs-hero-images {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 40px;
+}
+
+.cs-hero-images img {
+  width: 30%;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s ease;
+  transform: scale(1);
+  opacity: 0;
+  animation: fadeInUp 1s ease 0.6s forwards;
+}
+
+.cs-hero-images img:nth-child(1) {
+  animation-delay: 0.6s;
+  transform: translateX(-50px);
+}
+
+.cs-hero-images img:nth-child(2) {
+  animation-delay: 0.8s;
+  transform: translateY(50px);
+}
+
+.cs-hero-images img:nth-child(3) {
+  animation-delay: 1s;
+  transform: translateX(50px);
+}
+
+.cs-hero-images img:hover {
+  transform: scale(1.05) rotate(1deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.05) contrast(1.05);
+  z-index: 2;
+}
+
+/* MASTERCLASS CARDS */
+.cs-classes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px;
+  opacity: 0;
+  animation: fadeInUp 1s ease 1.2s forwards;
+}
+
+.cs-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s ease forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+}
+
+.cs-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: linear-gradient(90deg, #0b3d2e, #1a6b52, #0b3d2e);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease infinite;
+}
+
+.cs-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.cs-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #0b3d2e;
+  transition: all 0.3s ease;
+}
+
+.cs-card:hover h3 {
+  transform: translateX(5px);
+  color: #1a6b52;
+}
+
+.cs-card p {
+  margin-bottom: 20px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #555;
+  transition: all 0.3s ease;
+}
+
+.cs-card:hover p {
+  transform: translateX(3px);
+}
+
+.cs-btn {
+  background: linear-gradient(135deg, #0b3d2e, #1a6b52);
+  color: #fff;
+  border: none;
+  padding: 12px 24px;
+  font-size: 1.05rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: auto;
+  box-shadow: 0 4px 10px rgba(11, 61, 46, 0.3);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.cs-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s ease;
+}
+
+.cs-btn:hover {
+  background: linear-gradient(135deg, #1a6b52, #0b3d2e);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(11, 61, 46, 0.4);
+}
+
+.cs-btn:hover::before {
+  left: 100%;
+}
+
+/* ==============================
+    KEYFRAME ANIMATIONS
+============================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply entrance animations */
+.cookingschool-section {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.cs-hero {
+  animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+.cs-hero-images img:nth-child(1) {
+  animation: slideInFromLeft 1s ease 0.6s forwards;
+}
+
+.cs-hero-images img:nth-child(3) {
+  animation: slideInFromRight 1s ease 1s forwards;
+}
+
+.cs-classes {
+  animation: fadeInUp 1s ease 1.2s forwards;
+}
+
+.cs-card:nth-child(odd) {
+  animation: slideInFromLeft 0.8s ease forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+}
+
+.cs-card:nth-child(even) {
+  animation: slideInFromRight 0.8s ease forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+}
+
+/* ==============================
+              RESPONSIVE
+          ============================== */
+@media (max-width: 1024px) {
+  .cookingschool-section {
+    padding: 40px 5%;
+  }
+  
+  .cs-hero h2 {
+    font-size: 2.5rem;
+  }
+  
+  .cs-hero h3 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .cs-hero-images img {
+    width: 45%;
+  }
+}
+
+@media (max-width: 768px) {
+  .cs-hero-images {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .cs-hero-images img {
+    width: 100%;
+    max-width: 400px;
+  }
+  
+  .cs-classes {
+    grid-template-columns: 1fr;
+  }
+  
+  .cs-hero h2 {
+    font-size: 2.2rem;
+  }
+  
+  .cs-hero h3 {
+    font-size: 1.3rem;
+  }
+  
+  .cs-card {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .cookingschool-section {
+    padding: 30px 5%;
+  }
+  
+  .cs-hero h2 {
+    font-size: 2rem;
+  }
+  
+  .cs-hero h3 {
+    font-size: 1.2rem;
+  }
+  
+  .cs-card {
+    padding: 20px;
+  }
+  
+  .cs-card h3 {
+    font-size: 1.4rem;
+  }
+}

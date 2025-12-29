@@ -1,0 +1,556 @@
+/* ==============================
+   FRIENDS AND FAMILY PROGRAM
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+
+.friends-family-section {
+  font-family: 'Poppins', sans-serif;
+  color: #111;
+  background: #fff;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+.ff-hero {
+  text-align: center;
+  padding: 80px 10% 60px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-in-out;
+  background: linear-gradient(135deg, rgba(248, 248, 248, 0.9), rgba(255, 255, 255, 0.9));
+  position: relative;
+}
+
+.ff-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8Mnx8cmVzdGF1cmFudHxlbnwwfHwwfHw%3D&w=1000&q=80') center/cover no-repeat;
+  opacity: 0.1;
+  z-index: -1;
+}
+
+.ff-hero.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ff-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #3f6050, #9580a5, #3f6050);
+  background-size: 400% 400%;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+  animation: colorAnimation 8s infinite;
+  position: relative;
+  display: inline-block;
+  padding: 0 10px;
+}
+
+.ff-hero h1:hover {
+  animation: colorAnimation 4s infinite, shake 0.5s;
+  text-shadow: 0 0 10px rgba(149, 128, 165, 0.3);
+}
+
+.ff-hero h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #3f6050, #9580a5, #3f6050);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+.ff-hero p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: #333;
+  transition: transform 0.3s ease;
+}
+
+.ff-hero p:hover {
+  transform: translateX(5px);
+}
+
+/* ==============================
+   BENEFITS SECTION
+============================== */
+.ff-benefits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 80px 10%;
+  gap: 60px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s ease-in-out;
+}
+
+.ff-benefits.animate {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.ff-benefits-text {
+  flex: 1;
+  min-width: 300px;
+}
+
+.ff-benefits-text ul {
+  margin: 30px 0;
+  padding-left: 0;
+  list-style: none;
+}
+
+.ff-benefits-text li {
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  padding: 15px 20px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateX(-30px);
+  animation: fadeInRight 0.8s ease forwards;
+  animation-delay: calc(var(--delay, 0) * 0.2s);
+}
+
+.ff-benefits-text li:hover {
+  transform: translateX(5px);
+  background: #f0f0f0;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.ff-benefits-text li::before {
+  content: '✔️';
+  margin-right: 15px;
+  font-size: 1.2rem;
+  color: #3f6050;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.ff-benefits-text li:hover::before {
+  color: #9580a5;
+  transform: scale(1.2);
+}
+
+.ff-benefits-text b {
+  color: #3f6050;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.ff-benefits-text li:hover b {
+  color: #9580a5;
+}
+
+.note {
+  font-size: 1rem;
+  margin: 30px 0;
+  padding: 15px;
+  background: #f8f8f8;
+  border-left: 4px solid #3f6050;
+  border-radius: 4px;
+  font-style: italic;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.8s forwards;
+  transition: all 0.3s ease;
+}
+
+.note:hover {
+  border-left-color: #9580a5;
+  transform: translateX(5px);
+}
+
+.signup-btn {
+  background: linear-gradient(135deg, #3f6050, #9580a5);
+  color: #fff;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(63, 96, 80, 0.3);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 1s forwards;
+  font-family: 'Poppins', sans-serif;
+}
+
+.signup-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s ease;
+}
+
+.signup-btn:hover {
+  background: linear-gradient(135deg, #9580a5, #3f6050);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(63, 96, 80, 0.4);
+}
+
+.signup-btn:hover::before {
+  left: 100%;
+}
+
+.ff-benefits-image {
+  flex: 1;
+  min-width: 300px;
+  opacity: 0;
+  transform: translateX(50px);
+  animation: fadeInLeft 1s ease 0.5s forwards;
+}
+
+.ff-benefits-image img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s ease;
+}
+
+.ff-benefits-image img:hover {
+  transform: scale(1.03) rotate(1deg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.05) contrast(1.05);
+}
+
+/* ==============================
+   CONTACT SECTION
+============================== */
+.ff-contact {
+  text-align: center;
+  padding: 80px 10%;
+  background: linear-gradient(135deg, #f7f7f7, #f0f0f0);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-in-out;
+}
+
+.ff-contact.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ff-contact h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 30px;
+  color: #3f6050;
+  position: relative;
+  display: inline-block;
+}
+
+.ff-contact h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, #3f6050, #9580a5, #3f6050);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+.ff-contact-info {
+  margin-bottom: 40px;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.3s forwards;
+}
+
+.ff-contact-info p {
+  font-size: 1.2rem;
+  margin: 15px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+
+.ff-contact-info p:hover {
+  color: #3f6050;
+  transform: translateX(5px);
+}
+
+.ff-contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 500px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeInUp 0.8s ease 0.6s forwards;
+}
+
+.ff-contact-form input,
+.ff-contact-form textarea {
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.ff-contact-form input:focus,
+.ff-contact-form textarea:focus {
+  border-color: #3f6050;
+  box-shadow: 0 0 0 2px rgba(63, 96, 80, 0.2);
+  transform: translateY(-2px);
+}
+
+.ff-contact-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.ff-contact-form button {
+  background: linear-gradient(135deg, #3f6050, #9580a5);
+  color: #fff;
+  border: none;
+  padding: 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(63, 96, 80, 0.3);
+  position: relative;
+  overflow: hidden;
+  margin-top: 10px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.ff-contact-form button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s ease;
+}
+
+.ff-contact-form button:hover {
+  background: linear-gradient(135deg, #9580a5, #3f6050);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(63, 96, 80, 0.4);
+}
+
+.ff-contact-form button:hover::before {
+  left: 100%;
+}
+
+/* ==============================
+   KEYFRAME ANIMATIONS
+============================== */
+@keyframes colorAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 1024px) {
+  .ff-hero,
+  .ff-benefits,
+  .ff-contact {
+    padding: 60px 5%;
+  }
+  
+  .ff-hero h1 {
+    font-size: 42px;
+  }
+  
+  .ff-contact h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .ff-benefits {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  
+  .ff-benefits-text {
+    width: 100%;
+  }
+  
+  .ff-benefits-image {
+    margin-bottom: 40px;
+  }
+  
+  .ff-benefits-text li {
+    text-align: left;
+  }
+  
+  .ff-hero h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ff-hero h1 {
+    font-size: 32px;
+  }
+  
+  .ff-hero p {
+    font-size: 1.1rem;
+  }
+  
+  .ff-benefits-text li {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+  
+  .ff-contact h2 {
+    font-size: 2rem;
+  }
+  
+  .ff-contact-info p {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ff-hero,
+  .ff-benefits,
+  .ff-contact {
+    padding: 40px 5%;
+  }
+  
+  .ff-hero h1 {
+    font-size: 28px;
+  }
+  
+  .ff-hero p {
+    font-size: 1rem;
+  }
+  
+  .ff-benefits-text li {
+    flex-direction: column;
+    text-align: center;
+    padding: 15px;
+  }
+  
+  .ff-benefits-text li::before {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+  
+  .ff-contact h2 {
+    font-size: 1.8rem;
+  }
+  
+  .ff-contact-info p {
+    font-size: 1rem;
+    flex-direction: column;
+  }
+  
+  .signup-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}

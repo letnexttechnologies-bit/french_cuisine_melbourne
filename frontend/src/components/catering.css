@@ -1,0 +1,354 @@
+/* ==============================
+   CATERING SECTION
+============================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Georgia&display=swap');
+
+.catering-section {
+  width: 100%;
+  padding: 80px 10%;
+  /* background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%); */
+  font-family: 'Georgia', 'Times New Roman', Times, serif;
+  color: #333;
+  scroll-margin-top: 80px; /* For smooth scrolling to this section */
+  background-color: #eae7c0;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+.catering-hero {
+  text-align: center;
+  margin-bottom: 60px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-in-out;
+}
+
+.catering-hero.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.catering-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #3f6050, #9580a5, #3f6050);
+  background-size: 400% 400%;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+  animation: colorAnimation 8s infinite;
+  position: relative;
+  display: inline-block;
+  padding: 0 10px;
+}
+
+.catering-hero h1:hover {
+  animation: colorAnimation 4s infinite, shake 0.5s;
+  text-shadow: 0 0 10px rgba(149, 128, 165, 0.3);
+}
+
+.catering-hero h1::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, #3f6050, #9580a5, #3f6050);
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+.catering-hero p {
+  font-size: 1.3rem;
+  color: #555;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  transition: transform 0.3s ease;
+}
+
+.catering-hero p:hover {
+  transform: translateX(5px);
+}
+
+/* ==============================
+   CONTENT SECTION
+============================== */
+.catering-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 60px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease-in-out;
+}
+
+.catering-content.animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.catering-text {
+  flex: 1;
+}
+
+.catering-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 25px;
+  color: #444;
+  transition: transform 0.3s ease;
+}
+
+.catering-text p:hover {
+  transform: translateX(5px);
+}
+
+.catering-btn {
+  background: linear-gradient(135deg, #3f6050, #9580a5);
+  color: #fff;
+  border: none;
+  padding: 15px 35px;
+  border-radius: 30px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 15px rgba(63, 96, 80, 0.3);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Georgia', serif;
+}
+
+.catering-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: all 0.6s ease;
+}
+
+.catering-btn:hover {
+  background: linear-gradient(135deg, #9580a5, #3f6050);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(63, 96, 80, 0.4);
+}
+
+.catering-btn:hover::before {
+  left: 100%;
+}
+
+.catering-image {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.5s ease;
+  position: relative;
+}
+
+.catering-image::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(63, 96, 80, 0.1), rgba(149, 128, 165, 0.1));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.catering-image:hover::before {
+  opacity: 1;
+}
+
+.catering-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+
+.catering-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  transition: all 0.5s ease;
+}
+
+.catering-image:hover img {
+  transform: scale(1.05);
+}
+
+/* ==============================
+   KEYFRAME ANIMATIONS
+============================== */
+@keyframes colorAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply entrance animations */
+.catering-hero {
+  animation: fadeInUp 1s ease forwards;
+}
+
+.catering-content {
+  animation: fadeInUp 1s ease 0.3s forwards;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+@media (max-width: 1024px) {
+  .catering-section {
+    padding: 60px 5%;
+  }
+  
+  .catering-hero h1 {
+    font-size: 42px;
+  }
+  
+  .catering-content {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 900px) {
+  .catering-content {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+  
+  .catering-text {
+    width: 100%;
+  }
+  
+  .catering-image {
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+  
+  .catering-hero h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 768px) {
+  .catering-hero h1 {
+    font-size: 32px;
+  }
+  
+  .catering-hero p {
+    font-size: 1.1rem;
+  }
+  
+  .catering-text p {
+    font-size: 1rem;
+  }
+  
+  .catering-btn {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .catering-section {
+    padding: 40px 5%;
+  }
+  
+  .catering-hero h1 {
+    font-size: 28px;
+  }
+  
+  .catering-hero p {
+    font-size: 1rem;
+  }
+  
+  .catering-content {
+    gap: 30px;
+  }
+  
+  .catering-btn {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}

@@ -1,0 +1,345 @@
+/* Footer Section */
+.footer-section {
+  position: relative;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+  color: #fff;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Playfair Display', serif;
+}
+
+/* Overlay effect */
+.footer-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgdmlld0JveD0iMCAwIDYwIDYwIj48ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzMzMiIHN0cm9rZS13aWR0aD0iMSI+PHBhdGggZD0iTTAgMGw2MCA2ME02MCAwTDAgNjAiLz48L2c+PC9zdmc+');
+  opacity: 0.1;
+  z-index: 1;
+}
+
+/* North Melbourne Location & Contact Section */
+.nm-location-contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 60px 5%;
+  background: #252525;
+  position: relative;
+  z-index: 2;
+  gap: 40px;
+  justify-content: center;
+}
+
+.nm-contact-info {
+  flex: 1;
+  min-width: 300px;
+  animation: fadeInUp 1s ease-out;
+}
+
+.nm-contact-info h2 {
+  font-size: 2.2rem;
+  margin-bottom: 25px;
+  color: #d4af37;
+  position: relative;
+  display: inline-block;
+}
+
+.nm-contact-info h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 60px;
+  height: 3px;
+  background: #d4af37;
+}
+
+.nm-contact-info ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nm-contact-info li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  transition: transform 0.3s ease;
+}
+
+.nm-contact-info li:hover {
+  transform: translateX(5px);
+}
+
+.nm-contact-info .icon {
+  color: #d4af37;
+  margin-right: 15px;
+  font-size: 18px;
+  min-width: 20px;
+  display: flex;
+  justify-content: center;
+  margin-top: 3px;
+}
+
+.nm-contact-info a {
+  color: #e6e6e6;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.nm-contact-info a:hover {
+  color: #d4af37;
+}
+
+.nm-contact-info strong {
+  color: #d4af37;
+}
+
+.nm-map {
+  flex: 1;
+  min-width: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  animation: fadeInRight 1s ease-out;
+}
+
+.nm-map iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  border: none;
+  transition: transform 0.5s ease;
+}
+
+.nm-map iframe:hover {
+  transform: scale(1.02);
+}
+
+/* Main Footer Content */
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 5%;
+  position: relative;
+  z-index: 2;
+  gap: 30px;
+}
+
+/* Logo Section */
+.footer-logo-container {
+  flex: 1;
+  min-width: 250px;
+  text-align: center;
+  animation: fadeIn 1s ease-out 0.2s both;
+}
+
+.footer-logo {
+  max-width: 180px;
+  height: auto;
+  margin-bottom: 15px;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+  transition: transform 0.5s ease;
+}
+
+.footer-logo:hover {
+  transform: scale(1.05);
+}
+
+.footer-tagline {
+  font-style: italic;
+  color: #d4af37;
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* Links Section */
+.footer-links-container {
+  flex: 2;
+  min-width: 300px;
+  animation: fadeIn 1s ease-out 0.4s both;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  gap: 20px;
+}
+
+.footer-links li {
+  margin: 5px 0;
+}
+
+.footer-links a {
+  color: #e6e6e6;
+  text-decoration: none;
+  font-size: 1rem;
+  position: relative;
+  padding: 5px 0;
+  transition: color 0.3s ease;
+}
+
+.footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #d4af37;
+  transition: width 0.3s ease;
+}
+
+.footer-links a:hover {
+  color: #d4af37;
+}
+
+.footer-links a:hover::after {
+  width: 100%;
+}
+
+/* Social Media Section */
+.footer-social-container {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.social-icon {
+  color: #e6e6e6;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.social-icon:hover {
+  color: #d4af37;
+  transform: translateY(-5px);
+}
+
+/* Copyright Section */
+.footer-copyright-container {
+  background: #151515;
+  padding: 20px 5%;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1s ease-out 0.8s both;
+}
+
+.footer-copyright {
+  margin: 0;
+  color: #999;
+  font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .nm-location-contact-container {
+    padding: 50px 5%;
+  }
+  
+  .footer-content {
+    padding: 30px 5%;
+  }
+}
+
+@media (max-width: 768px) {
+  .nm-location-contact-container {
+    flex-direction: column;
+    gap: 30px;
+  }
+  
+  .nm-contact-info, .nm-map {
+    min-width: 100%;
+  }
+  
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+  }
+  
+  .footer-links {
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .footer-social-container {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .nm-contact-info h2 {
+    font-size: 1.8rem;
+  }
+  
+  .footer-logo {
+    max-width: 150px;
+  }
+  
+  .footer-tagline {
+    font-size: 1rem;
+  }
+  
+  .footer-links a {
+    font-size: 0.9rem;
+  }
+  
+  .social-icon {
+    transform: scale(0.9);
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

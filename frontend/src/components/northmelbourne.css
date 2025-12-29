@@ -1,0 +1,568 @@
+/* =================================== */
+/* COMPLETE CSS CODE                   */
+/* =================================== */
+
+/* Enable smooth scroll for navbar anchors */
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Section container */
+.northmelbourne-section {
+  width: 100%;
+  padding: 60px 10%;
+  background-color: #eae7c0;
+  color: #333;
+  /* Using Georgia as a base serif font is a great alternative to Times New Roman */
+  font-family: 'Georgia', 'Times New Roman', Times, serif;
+}
+
+/* HERO */
+.nm-hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+  gap: 40px;
+}
+
+.nm-text {
+  flex: 1;
+}
+
+.nm-text h2 {
+  /* Elegant serif font for main headings */
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: normal;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, #3f6050, #9580a5, #3f6050);
+  background-size: 400% 400%;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: all 0.5s ease;
+  animation: colorAnimation 8s infinite;
+}
+
+.nm-text h2:hover {
+  animation: colorAnimation 4s infinite, shake 0.5s;
+  text-shadow: 0 0 10px rgba(149, 128, 165, 0.3);
+}
+
+.nm-text p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  transition: transform 0.3s ease;
+}
+
+.nm-text p:hover {
+  transform: translateX(5px);
+}
+
+.nm-image {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.nm-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+  transform-origin: center;
+}
+
+.nm-image img:hover {
+  transform: scale(1.09) rotate(9deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  filter: brightness(1.05) contrast(1.05);
+}
+
+/* WHY VISIT */
+.nm-why {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 60px;
+  gap: 40px;
+}
+
+.nm-why-image {
+  flex: 1;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.nm-why-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+}
+
+/* Add hover animation for the image */
+.nm-why-image img:hover {
+  transform: scale(1.05) rotate(-1deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  filter: sepia(0.2) brightness(1.05);
+}
+
+.nm-why-text {
+  flex: 1;
+}
+
+.nm-why-text h2 {
+  /* Elegant serif font for main headings */
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; /* Increased size slightly to match image */
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.nm-why-text h2:hover {
+  transform: translateX(5px);
+  color: #3f6050;
+}
+
+.nm-why-text ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nm-why-text li {
+  background-color: #004d40; /* Dark green background like the image */
+  color: #fff; /* White text */
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add hover animation for the green boxes */
+.nm-why-text li:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.25);
+  background-color: #00695c;
+}
+
+/* Add shine effect on hover */
+.nm-why-text li::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: rgba(255, 255, 255, 0.1);
+  transform: rotate(30deg);
+  transition: all 0.5s ease;
+  opacity: 0;
+}
+
+.nm-why-text li:hover::after {
+  opacity: 1;
+  top: -30%;
+  left: -30%;
+}
+
+/* Style the checkmark icon */
+.nm-why-text li::before {
+  content: '✔'; /* Unicode checkmark */
+  color: #fff;
+  background-color: #00695c; /* Slightly lighter green circle */
+  border-radius: 50%;
+  padding: 2px 5px;
+  margin-right: 15px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.nm-why-text li:hover::before {
+  transform: scale(1.2) rotate(10deg);
+  background-color: #00897b;
+}
+
+/* Apply sans-serif font to the titles like "Timeless Atmosphere" */
+/* This assumes the title is wrapped in a <strong> tag */
+.nm-why-text li strong {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.2rem;
+  display: block;
+  margin-bottom: 8px;
+  transition: all 0.3s ease;
+}
+
+.nm-why-text li:hover strong {
+  letter-spacing: 0.5px;
+  color: #f9f9f9;
+}
+
+.nm-why-text li p {
+  transition: all 0.3s ease;
+}
+
+.nm-why-text li:hover p {
+  transform: translateX(5px);
+}
+
+/* MENU */
+.nm-menu {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.nm-menu-title {
+  /* Elegant serif font for main headings */
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; /* Increased size slightly to match image */
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.nm-menu-title:hover {
+  transform: translateY(-3px);
+  color: #3f6050;
+}
+
+.nm-menu-content {
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.nm-menu-content img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+}
+
+/* Add hover animation for the menu image */
+.nm-menu-content img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+  filter: brightness(1.05) saturate(1.1);
+}
+
+/* CONTACT */
+.nm-contact {
+  padding: 30px;
+  border-top: 2px solid #ccc;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.nm-contact h2 {
+  /* Elegant serif font for main headings */
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; /* Adjusted size for this heading */
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.nm-contact h2:hover {
+  transform: translateX(5px);
+  color: #3f6050;
+}
+
+.nm-contact ul {
+  list-style: none;
+  padding: 0;
+}
+
+.nm-contact li {
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.nm-contact li:hover {
+  transform: translateX(5px);
+  color: #3f6050;
+}
+
+/* =================================== */
+/* NEW CSS CODE STARTS HERE            */
+/* =================================== */
+
+/*-----------------------------------*/
+/* 1. New Location & Contact Section */
+/*-----------------------------------*/
+.nm-location-contact-container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+  margin-top: 60px;
+  margin-bottom: 60px;
+}
+
+.nm-contact-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.nm-contact-info h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.nm-contact-info h2:hover {
+  transform: translateX(5px);
+  color: #3f6050;
+}
+
+.nm-contact-info ul {
+  list-style: none;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.nm-contact-info li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+/* Add hover animation for contact list items */
+.nm-contact-info li:hover {
+  transform: translateX(10px);
+  color: #3f6050;
+}
+
+.nm-contact-info .icon {
+  margin-right: 15px;
+  font-size: 1.4rem;
+  color: #3f6050;
+  width: 25px; /* Aligns the text neatly */
+  transition: all 0.3s ease;
+}
+
+.nm-contact-info li:hover .icon {
+  transform: scale(1.2) rotate(5deg);
+  color: #9580a5;
+}
+
+.nm-contact-info a {
+  color: #333;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.nm-contact-info a:hover {
+  border-bottom: 1px solid #3f6050;
+  color: #3f6050;
+  transform: translateX(3px);
+}
+
+.nm-map {
+  flex: 1.5;
+  overflow: hidden;
+  border-radius: 10px;
+  transition: all 0.5s ease;
+}
+
+.nm-map:hover {
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  transform: translateY(-5px);
+}
+
+.nm-map iframe {
+  width: 100%;
+  height: 450px;
+  border-radius: 10px;
+  border: none;
+  transition: all 0.5s ease;
+}
+
+.nm-map:hover iframe {
+  filter: brightness(1.05);
+}
+
+/*-----------------------------------*/
+/* 2. Keyframe Animations            */
+/*-----------------------------------*/
+@keyframes colorAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+
+/* Animation for the hero image and menu image */
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation for the "Why Visit" image */
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Animation for the green boxes (Why Visit Us) */
+@keyframes fadeInSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Animation for contact info items */
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply animations to elements on page load */
+.nm-image img {
+  animation: slideInFromRight 1s ease-out forwards;
+}
+
+.nm-why-image img {
+  animation: slideInFromLeft 1s ease-out forwards;
+}
+
+.nm-menu-content img {
+  animation: slideInFromRight 1s ease-out forwards;
+}
+
+.nm-why-text li {
+  animation: fadeInSlideUp 0.8s ease-out forwards;
+  /* Add a delay to each item for a staggered effect */
+  animation-delay: calc(var(--delay, 0) * 0.1s);
+}
+
+.nm-contact-info li {
+  animation: fadeInRight 0.8s ease-out forwards;
+  animation-delay: calc(var(--delay, 0) * 0.1s);
+}
+
+/*-----------------------------------*/
+/* 3. Responsive Design (Media Queries) */
+/*-----------------------------------*/
+
+/* For Tablets and smaller desktops */
+@media (max-width: 1024px) {
+  .northmelbourne-section {
+    padding: 50px 8%;
+  }
+
+  .nm-text h2,
+  .nm-why-text h2,
+  .nm-menu-title,
+  .nm-contact-info h2 {
+    font-size: 2.2rem;
+  }
+
+  .nm-hero,
+  .nm-why {
+    gap: 30px;
+  }
+}
+
+/* For Mobile Phones */
+@media (max-width: 768px) {
+  .northmelbourne-section {
+    padding: 40px 5%;
+  }
+
+  /* Stack flexbox containers vertically */
+  .nm-hero,
+  .nm-why,
+  .nm-location-contact-container {
+    flex-direction: column;
+  }
+
+  /* Make the hero image appear first on mobile */
+  .nm-hero {
+    flex-direction: column-reverse;
+  }
+
+  .nm-text h2,
+  .nm-why-text h2,
+  .nm-menu-title,
+  .nm-contact-info h2 {
+    font-size: 2rem;
+  }
+
+  .nm-text p {
+    font-size: 1rem;
+  }
+
+  .nm-why-text li strong {
+    font-size: 1.1rem;
+  }
+
+  .nm-map iframe {
+    height: 350px; /* Adjust map height for smaller screens */
+  }
+
+  /* Correctly align contact information and map in mobile view */
+  .nm-contact-info {
+    order: 2; /* Ensures the contact info is below the map */
+    min-width: unset;
+  }
+
+  .nm-map {
+    order: 1; /* Puts the map on top */
+  }
+  
+  /* Adjust hover effects for mobile */
+  .nm-image img:hover,
+  .nm-why-image img:hover,
+  .nm-menu-content img:hover {
+    transform: none;
+  }
+}
